@@ -16,43 +16,51 @@
  * like crop marks (Figma draws them as separate lines; here they're background
  * layers on the frame).
  */
-import { Image } from 'astro:assets';
-import Button from '../ui/Button.astro';
-import Icon from '../ui/Icon.astro';
-import LogoMarquee from '../ui/LogoMarquee.astro';
-import Waypoint from '../ui/Waypoint.astro';
-import Section from '../ui/Section.astro';
-import portrait from '../../assets/images/kirk-pettinga.png';
-import ctoHeadshot from '../../assets/images/testimonial-demanddrive-cto.png';
-import directorHeadshot from '../../assets/images/testimonial-ebay-director.jpg';
-import demandDrive from '../../assets/logos/demanddrive.svg';
-import ebay from '../../assets/logos/ebay.png';
+import { Image } from "astro:assets";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+import LogoMarquee from "../ui/LogoMarquee.astro";
+import Waypoint from "../ui/Waypoint.astro";
+import Section from "../ui/Section.astro";
+import portrait from "../../assets/images/kirk-pettinga.png";
+import ctoHeadshot from "../../assets/images/testimonial-demanddrive-cto.png";
+import directorHeadshot from "../../assets/images/testimonial-ebay-director.jpg";
+import demandDrive from "../../assets/logos/demanddrive.svg";
+import ebay from "../../assets/logos/ebay.png";
 
 const stats = [
-    { value: '17 yrs', label: 'Design & Engineering' },
-    { value: '12+ yrs', label: 'Living Abroad' },
-    { value: '35', label: 'Countries Visited' },
+    { value: "17 yrs", label: "Design & Engineering" },
+    { value: "12+ yrs", label: "Living Abroad" },
+    { value: "35", label: "Countries Visited" },
 ];
 
 const testimonials = [
     {
-        quote:
-            'Over four years of working together, Kirk has consistently taken the time to understand our clients’ businesses, ask the right questions, and design creative solutions that fit not just today’s needs but where the business is headed.',
-        role: 'Chief Technology Officer',
+        quote: "Over four years of working together, Kirk has consistently taken the time to understand our clients’ businesses, ask the right questions, and design creative solutions that fit not just today’s needs but where the business is headed.",
+        role: "Chief Technology Officer",
+        name: "Peter Modest",
         headshot: ctoHeadshot,
-        logo: { src: demandDrive, alt: 'demandDrive', height: 15 },
+        logo: { src: demandDrive, alt: "demandDrive", height: 15 },
+        linkedinUrl: "https://www.linkedin.com/in/peter-modest-abbb1827/",
     },
     {
-        quote:
-            'Working with Kirk means having someone who genuinely cares about getting to the right solution, not just delivering something that looks great.',
-        role: 'Director, Strategic Initiatives, Office of the CEO',
+        quote: "Working with Kirk means having someone who genuinely cares about getting to the right solution, not just delivering something that looks great.",
+        role: "Director, Strategic Initiatives, Office of the CEO",
+        name: "Emma White",
         headshot: directorHeadshot,
-        logo: { src: ebay, alt: 'eBay', height: 21 },
+        logo: { src: ebay, alt: "eBay", height: 21 },
+        linkedinUrl: "https://www.linkedin.com/in/emmadwhite/",
     },
 ];
 ---
 
-<Section id="about" tone="air" aria-labelledby="about-title" containerClass="about" data-trail-section>
+<Section
+    id="about"
+    tone="air"
+    aria-labelledby="about-title"
+    containerClass="about"
+    data-trail-section
+>
     <div class="about-intro">
         <div class="about-head">
             <Waypoint />
@@ -71,35 +79,46 @@ const testimonials = [
 
             <div class="about-copy">
                 <h2 id="about-title" class="type-h2">
-                    Hi! I’m <a class="about-name" href="https://www.kirkpettinga.com" target="_blank" rel="noopener"
-                        ><em>Kirk Pettinga</em></a
-                    >,
+                    Hi! I’m{" "}
+                    <a
+                        class="about-name"
+                        href="https://www.kirkpettinga.com"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <em>Kirk Pettinga</em>
+                    </a>
+                    ,
                 </h2>
                 <div class="type-body about-bio">
                     <p>
-                        Founder of EdTrek Digital. I’ve been a designer and web engineer for nearly two decades and had the privilege
-                        to work with globally recognized brands in the travel and education industries.
+                        Founder of EdTrek Digital. I’ve been a designer and web
+                        engineer for nearly two decades and had the privilege to
+                        work with globally recognized brands in the travel and
+                        education industries.
                     </p>
                     <p>
-                        My connection to education and travel goes beyond the screen. Based in Hong Kong, I’ve lived abroad for over
-                        12 years. I’m an avid traveler, hold a teaching certification, and am married to a career educator. I have
-                        firsthand understanding of what educators and administrators value most. This helps me build platforms that
-                        speak directly to the audience you need to reach.
+                        My connection to education and travel goes beyond the
+                        screen. Based in Hong Kong, I’ve lived abroad for over
+                        12 years. I’m an avid traveler, hold a teaching
+                        certification, and am married to a career educator. I
+                        have firsthand understanding of what educators and
+                        administrators value most. This helps me build platforms
+                        that speak directly to the audience you need to reach.
                     </p>
                     <p>
-                        If you have any questions about me, my process, or how I can take your business to the next level, I’d love
-                        to talk more!
+                        If you have any questions about me, my process, or how I
+                        can take your business to the next level, I’d love to
+                        talk more!
                     </p>
                 </div>
                 <ul class="about-stats" role="list">
-                    {
-                        stats.map((s) => (
-                            <li class="about-stat">
-                                <span class="type-h4">{s.value}</span>
-                                <span class="type-caption">{s.label}</span>
-                            </li>
-                        ))
-                    }
+                    {stats.map((s) => (
+                        <li class="about-stat">
+                            <span class="type-h4">{s.value}</span>
+                            <span class="type-caption">{s.label}</span>
+                        </li>
+                    ))}
                 </ul>
             </div>
         </div>
@@ -108,17 +127,32 @@ const testimonials = [
     <div class="about-voices" data-trail-end>
         <LogoMarquee />
         <ul class="quotes" role="list" aria-label="Testimonials">
-            {
-                testimonials.map((t) => (
-                    <li class="quote-card">
-                        <figure class="quote-figure">
-                            <Icon name="quote-open" size={32} class="quote-icon" />
-                            <blockquote class="type-quote">
-                                <p>{t.quote}</p>
-                            </blockquote>
-                            <figcaption class="quote-by">
-                                <Image src={t.headshot} alt="" width={72} height={72} widths={[72, 144]} class="quote-headshot" />
-                                <span class="type-caption-bold quote-role">{t.role}</span>
+            {testimonials.map((t) => (
+                <li class="quote-card">
+                    <figure class="quote-figure">
+                        <Icon name="quote-open" size={32} class="quote-icon" />
+                        <blockquote class="type-quote">
+                            <p>{t.quote}</p>
+                        </blockquote>
+                        <figcaption class="quote-by">
+                            <a
+                                href={t.linkedinUrl}
+                                target="_blank"
+                                title="View LinkedIn profile"
+                            >
+                                <Image
+                                    src={t.headshot}
+                                    alt=""
+                                    width={72}
+                                    height={72}
+                                    widths={[72, 144]}
+                                    class="quote-headshot"
+                                />
+                                <span class="block type-caption-bold quote-role">
+                                    {t.name}
+                                    <br />
+                                    <span class="type-caption">{t.role}</span>
+                                </span>
                                 <Image
                                     src={t.logo.src}
                                     alt={t.logo.alt}
@@ -126,13 +160,19 @@ const testimonials = [
                                     class="quote-logo"
                                     style={`height:${t.logo.height}px`}
                                 />
-                            </figcaption>
-                        </figure>
-                    </li>
-                ))
-            }
+                            </a>
+                        </figcaption>
+                    </figure>
+                </li>
+            ))}
         </ul>
-        <Button data-modal-open="contact-modal" aria-haspopup="dialog" icon="rocket">Let’s Build Your Site</Button>
+        <Button
+            data-modal-open="contact-modal"
+            aria-haspopup="dialog"
+            icon="rocket"
+        >
+            Let’s Build Your Site
+        </Button>
     </div>
 </Section>
 
@@ -188,8 +228,16 @@ const testimonials = [
         /* Portrait + dotted Lagoon frame lines, 9px outside the photo, running
            ~15px past each corner (Figma: 392 × 550 frame around a 345 × 496 photo). */
         .about-photo {
-            --dot: repeating-linear-gradient(to bottom, var(--color-lagoon) 0 2px, transparent 2px 7px);
-            --dot-x: repeating-linear-gradient(to right, var(--color-lagoon) 0 2px, transparent 2px 7px);
+            --dot: repeating-linear-gradient(
+                to bottom,
+                var(--color-lagoon) 0 2px,
+                transparent 2px 7px
+            );
+            --dot-x: repeating-linear-gradient(
+                to right,
+                var(--color-lagoon) 0 2px,
+                transparent 2px 7px
+            );
             flex: none;
             padding: 24px;
             background:
