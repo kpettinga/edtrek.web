@@ -25,6 +25,7 @@
 import BrandMark from '../ui/BrandMark.astro';
 import Waypoint from '../ui/Waypoint.astro';
 import Button from '../ui/Button.astro';
+import { CTA_URL } from '../../consts';
 import Icon from '../ui/Icon.astro';
 
 const steps = [
@@ -134,7 +135,7 @@ const steps = [
 
         <div class="roadmap-cta">
             <p class="type-body">Ready to start?</p>
-            <Button data-modal-open="contact-modal" aria-haspopup="dialog" icon="rocket">Let’s Build Your Site</Button>
+            <Button href={CTA_URL} icon="rocket">Let’s Build Your Site</Button>
         </div>
     </div>
 </section>

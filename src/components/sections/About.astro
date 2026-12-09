@@ -18,6 +18,7 @@
  */
 import { Image } from "astro:assets";
 import Button from "../ui/Button.astro";
+import { CTA_URL } from '../../consts';
 import Icon from "../ui/Icon.astro";
 import LogoMarquee from "../ui/LogoMarquee.astro";
 import Waypoint from "../ui/Waypoint.astro";
@@ -167,8 +168,7 @@ const testimonials = [
             ))}
         </ul>
         <Button
-            data-modal-open="contact-modal"
-            aria-haspopup="dialog"
+            href={CTA_URL}
             icon="rocket"
         >
             Let’s Build Your Site

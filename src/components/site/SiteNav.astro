@@ -20,6 +20,7 @@
  */
 import Logo from '../ui/Logo.astro';
 import Button from '../ui/Button.astro';
+import { CTA_URL } from '../../consts';
 
 const links = [
     { label: 'Approach', href: '/#three-yeses' },
@@ -59,7 +60,7 @@ const links = [
             >
                 <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
-            <Button data-modal-open="contact-modal" aria-haspopup="dialog" size="small" icon="phone-call" class="max-tablet:hidden">Book a Call</Button>
+            <Button href={CTA_URL} size="small" icon="phone-call" class="max-tablet:hidden">Book a Call</Button>
         </div>
 
         <span class="nav-mark nav-mark--end" aria-hidden="true"></span>
@@ -79,7 +80,7 @@ const links = [
                     ))
                 }
                 <li class="menu-cta tablet:hidden" style={`--i: ${links.length}`}>
-                    <Button data-modal-open="contact-modal" aria-haspopup="dialog" icon="phone-call">Book a Call</Button>
+                    <Button href={CTA_URL} icon="phone-call">Book a Call</Button>
                 </li>
             </ul>
         </nav>
@@ -372,7 +373,7 @@ const links = [
         btn.addEventListener('click', () => setOpen(nav.dataset.menu !== 'open'));
 
         // A tap on any link or the CTA closes first (synchronously), so hash
-        // scrolling and the contact modal work on a page that's no longer inert.
+        // scrolling and the CTA link work on a page that's no longer inert.
         menu.addEventListener('click', (e) => {
             if ((e.target as Element).closest('a, button')) setOpen(false);
         });

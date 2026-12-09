@@ -14,8 +14,8 @@
  * band under the section above.
  */
 import Button from '../ui/Button.astro';
+import { CTA_URL } from '../../consts';
 import Logo from '../ui/Logo.astro';
-import ContactModal from './ContactModal.astro';
 ---
 
 <footer class="footer bg-bedrock text-mist" aria-labelledby="footer-title" data-trail-section>
@@ -29,7 +29,7 @@ import ContactModal from './ContactModal.astro';
             Bring your ideas, your challenges and your questions. Let’s talk about what’s next for your student travel
             business.
         </p>
-        <Button data-modal-open="contact-modal" aria-haspopup="dialog" icon="rocket" class="footer-cta">Let’s Build Your Site</Button>
+        <Button href={CTA_URL} icon="rocket" class="footer-cta">Let’s Build Your Site</Button>
     </div>
 
     <div class="footer-bar">
@@ -47,9 +47,6 @@ import ContactModal from './ContactModal.astro';
         </div>
     </div>
 </footer>
-
-<!-- Outside <footer> so it doesn't inherit the band's Mist text colour. -->
-<ContactModal />
 
 <style>
     @reference "../../styles/global.css";

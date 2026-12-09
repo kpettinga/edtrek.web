@@ -11,6 +11,7 @@
  * (scripts/trail.ts) starts under the mark and runs to the hero's bottom edge.
  */
 import Button from '../ui/Button.astro';
+import { CTA_URL } from '../../consts';
 import HeroTripCard from './HeroTripCard.astro';
 ---
 
@@ -27,7 +28,7 @@ import HeroTripCard from './HeroTripCard.astro';
                     integrated directly with your booking systems, taking the stress out of your tech so you can focus on creating
                     world-class travel experiences for students.
                 </p>
-                <Button data-modal-open="contact-modal" aria-haspopup="dialog" icon="rocket" class="hero-cta">Let’s Build Your Site</Button>
+                <Button href={CTA_URL} icon="rocket" class="hero-cta">Let’s Build Your Site</Button>
             </div>
 
             <div class="hero-visual">
