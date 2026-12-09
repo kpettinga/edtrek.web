@@ -1,7 +1,7 @@
 ---
-import { Font } from 'astro:assets';
-import '../styles/global.css';
-import CookieConsent from '../components/site/CookieConsent.astro';
+import { Font } from "astro:assets";
+import "../styles/global.css";
+import CookieConsent from "../components/site/CookieConsent.astro";
 
 interface Props {
     title?: string;
@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-    title = 'EdTrek Digital — Websites for educational travel companies',
-    description = 'Lightning-fast, conversion-focused websites for educational travel companies. Built by Kirk Pettinga.',
+    title = "EdTrek Digital — Websites for educational travel companies",
+    description = "Lightning-fast, conversion-focused websites for educational travel companies. Built by Kirk Pettinga.",
     noindex = false,
 } = Astro.props;
 
@@ -25,7 +25,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <!-- Lock cascade layer order before any stylesheet loads. Component <style>
              blocks use @layer components so Tailwind utilities can override them. -->
-        <style is:inline>@layer theme, base, components, utilities;</style>
+        <style is:inline>
+            @layer theme, base, components, utilities;
+        </style>
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
@@ -35,20 +37,82 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
         <meta name="theme-color" content="#36464a" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/apple-touch-icon.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="/favicon-32x32.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="16x16"
+            href="/favicon-16x16.png"
+        />
         <meta name="generator" content={Astro.generator} />
-        <Font cssVariable="--font-zilla-slab" preload={[{ weight: 300, style: "normal" }, { weight: 700, style: "normal" }]} />
+        <Font
+            cssVariable="--font-zilla-slab"
+            preload={[
+                { weight: 300, style: "normal" },
+                { weight: 700, style: "normal" },
+            ]}
+        />
         <Font cssVariable="--font-karla" preload />
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N2CV4KMX"></script>
+        <script
+            async
+            src="https://www.googletagmanager.com/gtm.js?id=GTM-N2CV4KMX"
+        ></script>
+        <!-- Meta Pixel Code -->
+        <script is:inline>
+            !(function (f, b, e, v, n, t, s) {
+                if (f.fbq) return;
+                n = f.fbq = function () {
+                    n.callMethod
+                        ? n.callMethod.apply(n, arguments)
+                        : n.queue.push(arguments);
+                };
+                if (!f._fbq) f._fbq = n;
+                n.push = n;
+                n.loaded = !0;
+                n.version = "2.0";
+                n.queue = [];
+                t = b.createElement(e);
+                t.async = !0;
+                t.src = v;
+                s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s);
+            })(
+                window,
+                document,
+                "script",
+                "https://connect.facebook.net/en_US/fbevents.js",
+            );
+            fbq("init", "1877708299912218");
+            fbq("track", "PageView");
+        </script>
+        <!-- End Meta Pixel Code -->
         <script is:inline>
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
         </script>
     </head>
     <body>
+        <noscript>
+            <img
+                height="1"
+                width="1"
+                style="display:none"
+                src="https://www.facebook.com/tr?id=1877708299912218&ev=PageView&noscript=1"
+            />
+        </noscript>
         <a
             href="#main"
             class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-3 type-label"
