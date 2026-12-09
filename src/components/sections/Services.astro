@@ -19,7 +19,7 @@
  * The page topo map shows through (no section texture of its own).
  */
 import Button from '../ui/Button.astro';
-import { CTA_URL } from '../../consts';
+import { CTA_LINK } from '../../consts';
 import Waypoint from '../ui/Waypoint.astro';
 import Icon from '../ui/Icon.astro';
 
@@ -166,7 +166,7 @@ const groups = [
                 I handle every piece of it, from the first mockup to a live, lightning-fast site, so you can get back to creating
                 immersive learning experiences for students.
             </p>
-            <Button href={CTA_URL} icon="rocket" class="svc-cta">Let’s Build Your Site</Button>
+            <Button {...CTA_LINK} icon="rocket" class="svc-cta">Let’s Build Your Site</Button>
             <p class="type-eyebrow text-white">Services</p>
 
             <div class="svc-slider">

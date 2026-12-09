@@ -20,7 +20,7 @@
  */
 import Logo from '../ui/Logo.astro';
 import Button from '../ui/Button.astro';
-import { CTA_URL } from '../../consts';
+import { CTA_LINK } from '../../consts';
 
 const links = [
     { label: 'Approach', href: '/#three-yeses' },
@@ -60,7 +60,7 @@ const links = [
             >
                 <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
-            <Button href={CTA_URL} size="small" icon="phone-call" class="max-tablet:hidden">Book a Call</Button>
+            <Button {...CTA_LINK} size="small" icon="phone-call" class="max-tablet:hidden">Book a Call</Button>
         </div>
 
         <span class="nav-mark nav-mark--end" aria-hidden="true"></span>
@@ -80,7 +80,7 @@ const links = [
                     ))
                 }
                 <li class="menu-cta tablet:hidden" style={`--i: ${links.length}`}>
-                    <Button href={CTA_URL} icon="phone-call">Book a Call</Button>
+                    <Button {...CTA_LINK} icon="phone-call">Book a Call</Button>
                 </li>
             </ul>
         </nav>

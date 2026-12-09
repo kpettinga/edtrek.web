@@ -14,7 +14,7 @@
  * band under the section above.
  */
 import Button from '../ui/Button.astro';
-import { CTA_URL } from '../../consts';
+import { CTA_LINK } from '../../consts';
 import Logo from '../ui/Logo.astro';
 ---
 
@@ -29,7 +29,7 @@ import Logo from '../ui/Logo.astro';
             Bring your ideas, your challenges and your questions. Let’s talk about what’s next for your student travel
             business.
         </p>
-        <Button href={CTA_URL} icon="rocket" class="footer-cta">Let’s Build Your Site</Button>
+        <Button {...CTA_LINK} icon="rocket" class="footer-cta">Let’s Build Your Site</Button>
     </div>
 
     <div class="footer-bar">

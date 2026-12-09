@@ -18,7 +18,7 @@
  */
 import { Image } from "astro:assets";
 import Button from "../ui/Button.astro";
-import { CTA_URL } from '../../consts';
+import { CTA_LINK } from '../../consts';
 import Icon from "../ui/Icon.astro";
 import LogoMarquee from "../ui/LogoMarquee.astro";
 import Waypoint from "../ui/Waypoint.astro";
@@ -168,7 +168,7 @@ const testimonials = [
             ))}
         </ul>
         <Button
-            href={CTA_URL}
+            {...CTA_LINK}
             icon="rocket"
         >
             Let’s Build Your Site
