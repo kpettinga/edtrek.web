@@ -1,0 +1,153 @@
+---
+/**
+ * Sanity `page` documents, one static route per page.
+ *
+ * Paths come from the Studio's "Site tree" (the `site-tree` document from
+ * @sanity/hierarchical-document-list): a page nested under "About" builds at
+ * /about/our-story. Pages not placed in the tree build at /<slug>.
+ *
+ * Files in src/pages (index, privacy, 404) win over this route, so a Sanity
+ * page with one of those slugs is ignored.
+ *
+ * Same chrome and 720px reading column as the privacy page. Layout uses
+ * Tailwind utilities; the <style> block only covers rich-text elements.
+ */
+import type { PortableTextBlock } from "@portabletext/types";
+import { PortableText } from "@portabletext/astro";
+import { sanityClient } from "sanity:client";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteNav from "../components/site/SiteNav.astro";
+import Footer from "../components/site/Footer.astro";
+import PortableTable from "../components/sanity/PortableTable.astro";
+
+interface Page {
+    _id: string;
+    title: string;
+    slug: string;
+    body?: PortableTextBlock[];
+}
+
+interface TreeNode {
+    _key: string;
+    parent?: string;
+    pageId?: string;
+}
+
+export async function getStaticPaths() {
+    const { pages, tree } = await sanityClient.fetch<{
+        pages: Page[];
+        tree: TreeNode[] | null;
+    }>(`{
+        "pages": *[_type == "page" && defined(slug.current) && !(_id in path("drafts.**"))]{
+            _id, title, "slug": slug.current, body
+        },
+        "tree": *[_id == "site-tree"][0].tree[]{
+            _key, parent, "pageId": value.reference._ref
+        }
+    }`);
+
+    const byId = new Map(pages.map((p) => [p._id, p]));
+    const nodes = new Map((tree ?? []).map((n) => [n._key, n]));
+
+    // Walk up the tree from a node, collecting slugs: ["about", "our-story"].
+    const pathFor = (node: TreeNode): string[] | null => {
+        const segments: string[] = [];
+        const seen = new Set<string>();
+        let current: TreeNode | undefined = node;
+        while (current) {
+            if (seen.has(current._key)) return null; // guard against cycles
+            seen.add(current._key);
+            const page = current.pageId ? byId.get(current.pageId) : undefined;
+            if (!page) return null; // ancestor missing or unpublished
+            segments.unshift(page.slug);
+            current = current.parent ? nodes.get(current.parent) : undefined;
+        }
+        return segments;
+    };
+
+    const paths = new Map<string, Page>();
+    const placed = new Set<string>();
+    for (const node of nodes.values()) {
+        const segments = pathFor(node);
+        const page = node.pageId ? byId.get(node.pageId) : undefined;
+        if (!segments || !page) continue;
+        paths.set(segments.join("/"), page);
+        placed.add(page._id);
+    }
+    for (const page of pages) {
+        if (!placed.has(page._id) && !paths.has(page.slug)) {
+            paths.set(page.slug, page);
+        }
+    }
+
+    return [...paths].map(([slug, page]) => ({
+        params: { slug },
+        props: { page },
+    }));
+}
+
+const { page } = Astro.props as { page: Page };
+const components = { type: { table: PortableTable } };
+---
+
+<BaseLayout title={`${page.title} — EdTrek Digital`}>
+    <SiteNav slot="header" />
+
+    <article
+        class="above-map mx-auto flex w-full max-w-[calc(720px+2*var(--section-padding-inline))] flex-col gap-10 px-(--section-padding-inline) pt-[calc(88px+var(--section-padding-block)/2)] pb-(--section-padding-block) tablet:gap-12 tablet:pt-[calc(132px+var(--section-padding-block)/2)] wide:max-w-[720px] wide:px-0"
+        aria-labelledby="pg-title"
+    >
+        <header class="border-b border-hairline pb-10 tablet:pb-12">
+            <h1 id="pg-title" class="type-h1">{page.title}</h1>
+        </header>
+
+        {
+            page.body && (
+                <div class="pg-body type-body flex flex-col gap-3">
+                    <PortableText value={page.body} components={components} />
+                </div>
+            )
+        }
+    </article>
+
+    <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+    @reference "../styles/global.css";
+
+    /* Rich text from Sanity. PortableText renders these elements itself, so
+       there's no markup to put utility classes on; this is the one place
+       component CSS is needed. :global() because the elements come from child
+       components, which Astro's scoping doesn't reach. */
+    @layer components {
+        .pg-body {
+            & :global(h2) {
+                @apply type-h3 mt-7;
+            }
+            & :global(h3) {
+                @apply type-h4 mt-4;
+            }
+            & :global(strong) {
+                @apply font-bold;
+            }
+            & :global(a) {
+                @apply text-lagoon underline decoration-1 underline-offset-[0.2em] wrap-anywhere hover:text-bedrock;
+            }
+            /* 5px Lagoon square bullets, as on the privacy page */
+            & :global(ul > li) {
+                @apply relative pl-[17px] before:absolute before:top-[0.62em] before:left-0 before:size-[5px] before:bg-lagoon;
+            }
+            & :global(li + li) {
+                @apply mt-1;
+            }
+            & :global(ol) {
+                @apply list-decimal pl-5;
+            }
+            /* Karla has no italic cut, so quotes are set apart by a rule. */
+            & :global(blockquote) {
+                @apply border-l-2 border-air pl-4;
+            }
+        }
+    }
+</style>

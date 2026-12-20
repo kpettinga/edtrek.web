@@ -3,6 +3,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
+import sanity from '@sanity/astro';
+
 /**
  * Dev-only pages: live in src/dev-pages/ (outside src/pages, so they're never
  * built) and are routed only by `astro dev`. Keeps internal tools like /brand
@@ -23,7 +25,14 @@ const devPages = {
 export default defineConfig({
     site: 'https://edtrek.digital',
     trailingSlash: 'ignore',
-    integrations: [devPages],
+    integrations: [
+        devPages,
+        sanity({
+            projectId: "k7rnj5ne",
+            dataset: "production",
+            useCdn: false, // for static builds
+        }),
+    ],
     server: { host: true },
 
     // Brand cuts only — exactly these faces exist, nothing else can render:

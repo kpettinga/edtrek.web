@@ -1,0 +1,73 @@
+---
+/**
+ * Renders the Studio's `table` block (table > rows > row > cells > cell > value).
+ * The first `headerRows` rows become <thead>; each cell holds Portable Text.
+ * Header text is copied into data-label so phones can stack cells, the same
+ * pattern as the privacy page's table. Styled entirely with utilities.
+ */
+import { PortableText, toPlainText } from "@portabletext/astro";
+import type { Props as PTProps, TypedObject } from "@portabletext/astro/types";
+import type { PortableTextBlock } from "@portabletext/types";
+
+interface Cell {
+    _key: string;
+    value?: PortableTextBlock[];
+}
+interface Row {
+    _key: string;
+    cells?: Cell[];
+}
+interface Table extends TypedObject {
+    _type: "table";
+    headerRows?: number;
+    rows?: Row[];
+}
+
+type Props = PTProps<Table>;
+
+const { node } = Astro.props;
+const rows = node.rows ?? [];
+const headerCount = Math.min(node.headerRows ?? 0, rows.length);
+const head = rows.slice(0, headerCount);
+const body = rows.slice(headerCount);
+const labels = (head.at(-1)?.cells ?? []).map((c) => toPlainText(c.value ?? []));
+---
+
+<!-- A real table from tablet up; on phones each row stacks into
+     label/value blocks (labels from data-label) so nothing scrolls sideways. -->
+<table class="w-full border-collapse text-left">
+    {
+        head.length > 0 && (
+            <thead class="max-tablet:sr-only">
+                {head.map((row) => (
+                    <tr>
+                        {(row.cells ?? []).map((cell) => (
+                            <th
+                                scope="col"
+                                class="type-label border-b border-bedrock pr-4 pb-3 align-bottom last:pr-0"
+                            >
+                                <PortableText value={cell.value ?? []} />
+                            </th>
+                        ))}
+                    </tr>
+                ))}
+            </thead>
+        )
+    }
+    <tbody>
+        {
+            body.map((row) => (
+                <tr class="max-tablet:block max-tablet:border-b max-tablet:border-hairline max-tablet:py-4">
+                    {(row.cells ?? []).map((cell, i) => (
+                        <td
+                            data-label={labels[i] || undefined}
+                            class="type-body-sm border-b border-hairline py-4 pr-4 align-top last:pr-0 max-tablet:block max-tablet:border-0 max-tablet:p-0 max-tablet:[td+&]:mt-2.5 max-tablet:data-label:before:type-caption-bold max-tablet:data-label:before:mb-0.5 max-tablet:data-label:before:block max-tablet:data-label:before:text-lagoon max-tablet:data-label:before:content-[attr(data-label)]"
+                        >
+                            <PortableText value={cell.value ?? []} />
+                        </td>
+                    ))}
+                </tr>
+            ))
+        }
+    </tbody>
+</table>
